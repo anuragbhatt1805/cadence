@@ -1,0 +1,24 @@
+{
+  "name": "cadence-backend",
+  "version": "1.0.0",
+  "description": "Backend orchestrator, REST API, MCP server, and message queue worker for Cadence",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.1",
+    "amqplib": "^0.10.3",
+    "axios": "^1.6.8",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "ioredis": "^5.4.1",
+    "jsonwebtoken": "^9.0.2",
+    "node-cron": "^3.0.3",
+    "pg": "^8.11.5",
+    "uuid": "^9.0.1"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "app_name": "Cadence",
+  "version": "1.0.0",
+  "tagline": "Voice-First Event-Driven Intelligent Task Management System",
+  "description": "Cadence is a microservices-based task orchestration system featuring automated AI priority cascading, intelligent due-date milestone notifications, and Model Context Protocol (MCP) tooling integration.",
+  "website_url": "http://localhost:3000",
+  "landing_url": "http://localhost:3002",
+  "docs_url": "http://localhost:3002/docs",
+  "tools": [
+    "create_task - Create structured task from voice or text",
+    "update_task - Modify task title, content, due date, priority, or status",
+    "list_tasks - Paginated task view sorted by priority and due date",
+    "complete_task - Mark task complete with real-time SSE sync",
+    "delete_task - Remove task permanently",
+    "cascade_priority - Automatic priority overflow rebalancing"
+  ],
+  "github_urls": {
+    "root": "https://github.com/your-org/cadence",
+    "backend": "https://github.com/your-org/cadence-backend",
+    "frontend": "https://github.com/your-org/cadence-frontend",
+    "bot": "https://github.com/your-org/cadence-bot",
+    "llm_client": "https://github.com/your-org/cadence-llm-client",
+    "infra": "https://github.com/your-org/cadence-infra",
+    "landing": "https://github.com/your-org/cadence-landing"
+  },
+  "issues_urls": {
+    "root": "https://github.com/your-org/cadence/issues",
+    "backend": "https://github.com/your-org/cadence-backend/issues",
+    "frontend": "https://github.com/your-org/cadence-frontend/issues",
+    "bot": "https://github.com/your-org/cadence-bot/issues",
+    "llm_client": "https://github.com/your-org/cadence-llm-client/issues",
+    "infra": "https://github.com/your-org/cadence-infra/issues",
+    "landing": "https://github.com/your-org/cadence-landing/issues"
+  }
+}
