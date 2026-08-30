@@ -1,21 +1,25 @@
-# Cadence Benchmark Harness
+# `cadence-benchmark`
 
-This is a plain Node.js harness for the Section 6 benchmark. It uses the
-running REST API, mints an isolated JWT from `cadence-infra/.env`, seeds data
-directly in Postgres, and reads persisted rows back through the public API.
+Repeatable benchmark harness for Cadence text extraction, structured forms, and export flows. It is a test client, not a runtime service.
 
-```bash
-node generate.js                 # only before fixtures are frozen
-node seed.js
-node run-text.js --pilot 20
-node run-forms.js
-node run-text.js
-node run-export.js
-node score.js --report a
-node seed.js --teardown
+## Architecture
+
+```mermaid
+flowchart LR
+  FIX[Fixtures] --> RUN[Benchmark runners]
+  RUN --> API[cadence-backend / export API]
+  API --> RES[JSON results]
+  RES --> SCORE[Scoring and reports]
 ```
 
-The full text run is intentionally sequential with 300 ms spacing for the
-local `ornith:9b` model. Results are written beside the scripts and the
-baseline report is written at the repository root. Fixtures are deterministic
-and must not be regenerated between Report A and Report B.
+`.state.json` is local-only because it contains a benchmark JWT. `node_modules` is also excluded from version control.
+
+## Development
+
+```bash
+npm install
+node run-text.js
+node run-forms.js
+node run-export.js
+node score.js
+```
