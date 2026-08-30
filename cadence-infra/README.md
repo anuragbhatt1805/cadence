@@ -1,71 +1,40 @@
-# Cadence Infrastructure Stack (`cadence-infra`)
+# `cadence-infra`
 
-The **cadence-infra** repository contains the Docker Compose orchestration manifests, environment templates, healthcheck dependencies, networking topology, and volume specifications for launching Cadence.
+Docker Compose deployment for the complete Cadence system and its infrastructure dependencies.
 
----
+## Architecture
 
-## 🏗️ Docker Container Network Topology
-
-```
-                                    ┌───────────────────────┐
-                                    │    cadence-frontend   │ (Port 3000)
-                                    └───────────┬───────────┘
-                                                │
-                                    ┌───────────▼───────────┐
-                                    │    cadence-landing    │ (Port 3002)
-                                    └───────────┬───────────┘
-                                                │
-┌───────────────────────┐           ┌───────────▼───────────┐           ┌───────────────────────┐
-│     cadence-bot       │◄─RabbitMQ►│    cadence-backend    │◄───HTTP──►│   cadence-llm-client  │
-│   (Telegram Bot)      │           │   (Port 3001)         │           │   (Port 8000)         │
-└───────────────────────┘           └───────────┬───────────┘           └───────────────────────┘
-                                                │
-                                      ┌─────────┴─────────┐
-                                      │ postgres / redis  │
-                                      └───────────────────┘
+```mermaid
+flowchart TB
+  NET[cadence-net internal bridge]
+  PG[(PostgreSQL 16)] --- NET
+  MQ[RabbitMQ] --- NET
+  R[(Redis)] --- NET
+  BE[cadence-backend] --- NET
+  BOT[cadence-bot] --- NET
+  LLM[cadence-llm-client] --- NET
+  FE[cadence-frontend] --- NET
+  LAND[cadence-landing] --- NET
+  EXP[cadence-export] --- NET
+  JIRA[cadence-jira-sync optional profile] --- NET
 ```
 
----
-
-## 📦 Container Services & Exposed Ports
-
-| Container Name | Service | Internal Port | Host Port | Healthcheck |
-|---|---|---|---|---|
-| `cadence-postgres` | PostgreSQL 16 DB | `5432` | `5432` | `pg_isready` |
-| `cadence-redis` | Redis 7 Pub/Sub | `6379` | `6379` | `redis-cli ping` |
-| `cadence-rabbitmq` | RabbitMQ 3 Management | `5672` / `15672` | `5672` / `15672` | `rabbitmq-diagnostics ping` |
-| `cadence-backend` | Express Orchestrator | `3001` | `3001` | `GET /health` |
-| `cadence-llm-client` | FastAPI LLM Gateway | `8000` | `8000` | `GET /health` |
-| `cadence-bot` | Telegram Bot Worker | — | — | Process check |
-| `cadence-frontend` | React SPA (Nginx) | `3000` | `3000` | `GET /` |
-| `cadence-landing` | SEO Product & Docs SPA | `3002` | `3002` | `GET /` |
-
----
-
-## 🚀 Execution Commands
+The base Compose file publishes only application web ports. PostgreSQL, RabbitMQ, and Redis data ports are internal. For local administration use:
 
 ```bash
-# 1. Enter infrastructure directory
-cd cadence-infra
-
-# 2. Setup environment configuration file
-cp .env.example .env
-
-# 3. Build and launch all container services
-docker-compose up --build
-
-# 4. Tear down containers and volumes
-docker-compose down -v
+docker compose -f docker-compose.yml -f docker-compose.dev-ports.yml up --build
 ```
 
----
+Jira is optional, under active development, and may fail without affecting core task management:
 
-## 🐛 Issues & Contributions
+```bash
+docker compose --profile jira up --build cadence-jira-sync
+```
 
-Found a bug or issue specific to the Docker infrastructure stack? Submit an issue at:  
-👉 **[cadence-infra Issues Tracker](https://github.com/your-org/cadence-infra/issues)**
+## Development
 
----
-
-## 📄 License
-This repository is open-source software licensed under the [MIT License](LICENSE).
+```bash
+cp .env.example .env
+docker compose config
+docker compose up --build
+```
