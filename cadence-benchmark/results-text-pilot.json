@@ -1,0 +1,1656 @@
+[
+  {
+    "id": "text-0001",
+    "input": "Create the Beacon Marketing task: Benchmark task 0001, due 2026-08-24, priority low.",
+    "expected": {
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Benchmark task 0001",
+          "due_date": "2026-08-24T17:00:00.000Z",
+          "category": "Marketing",
+          "project": "Beacon",
+          "priority": "low"
+        }
+      ],
+      "bucket_date": "absolute",
+      "bucket_duration": "none"
+    },
+    "proposal": {
+      "pending_id": "4bbef690-ed25-484b-b857-fde602025714",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Create the Beacon Marketing task: Benchm",
+          "due_date": null,
+          "priority": "medium",
+          "description": "Create the Beacon Marketing task: Benchmark task 0001, due 2026-08-24, priority low."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:34:31.184Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "948dd0a0-38aa-4716-9f12-8168e7bfdd27",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Create the Beacon Marketing task: Benchm",
+          "content": "Create the Beacon Marketing task: Benchmark task 0001, due 2026-08-24, priority low.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Create the Beacon Marketing task: Benchmark task 0001, due 2026-08-24, priority low.",
+          "created_at": "2026-08-22T18:24:31.212Z",
+          "updated_at": "2026-08-22T18:24:31.212Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "948dd0a0-38aa-4716-9f12-8168e7bfdd27",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Create the Beacon Marketing task: Benchm",
+          "content": "Create the Beacon Marketing task: Benchmark task 0001, due 2026-08-24, priority low.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Create the Beacon Marketing task: Benchmark task 0001, due 2026-08-24, priority low.",
+          "created_at": "2026-08-22T18:24:31.212Z",
+          "updated_at": "2026-08-22T18:24:31.212Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0002",
+    "input": "Log 75 minutes on Seed task Beacon 1 for Research in Apollo on 2026-08-26.",
+    "expected": {
+      "intents": [
+        {
+          "type": "log_time",
+          "title": "Seed task Beacon 1",
+          "date": "2026-08-26",
+          "minutes": 75,
+          "category": "Research",
+          "project": "Apollo",
+          "task_ref": "Seed task Beacon 1",
+          "task_ref_disposition": "ask"
+        }
+      ],
+      "bucket_date": "absolute",
+      "bucket_duration": "minutes"
+    },
+    "proposal": {
+      "pending_id": "63bd52d2-3ce4-4d45-a83a-391abf424d7d",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Log 75 minutes on Seed task Beacon 1 for",
+          "due_date": null,
+          "priority": "medium",
+          "description": "Log 75 minutes on Seed task Beacon 1 for Research in Apollo on 2026-08-26."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:34:39.001Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "2243b4be-10c2-4e0a-80cd-8f04c2f29174",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Log 75 minutes on Seed task Beacon 1 for",
+          "content": "Log 75 minutes on Seed task Beacon 1 for Research in Apollo on 2026-08-26.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Log 75 minutes on Seed task Beacon 1 for Research in Apollo on 2026-08-26.",
+          "created_at": "2026-08-22T18:24:39.021Z",
+          "updated_at": "2026-08-22T18:24:39.021Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "2243b4be-10c2-4e0a-80cd-8f04c2f29174",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Log 75 minutes on Seed task Beacon 1 for",
+          "content": "Log 75 minutes on Seed task Beacon 1 for Research in Apollo on 2026-08-26.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Log 75 minutes on Seed task Beacon 1 for Research in Apollo on 2026-08-26.",
+          "created_at": "2026-08-22T18:24:39.021Z",
+          "updated_at": "2026-08-22T18:24:39.021Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0003",
+    "input": "Please add a high task called Benchmark task 0003 for the Delta project due on 2026-08-28.",
+    "expected": {
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Benchmark task 0003",
+          "due_date": "2026-08-28T17:00:00.000Z",
+          "category": "Office",
+          "project": "Delta",
+          "priority": "high"
+        }
+      ],
+      "bucket_date": "absolute",
+      "bucket_duration": "none"
+    },
+    "proposal": {
+      "pending_id": "a9d101d7-1e39-4925-abfc-68a4da646eed",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Please add a high task called Benchmark ",
+          "due_date": null,
+          "priority": "medium",
+          "description": "Please add a high task called Benchmark task 0003 for the Delta project due on 2026-08-28."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:34:47.449Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "87836369-23f6-4910-a7f5-f0f9698f5c3d",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Please add a high task called Benchmark ",
+          "content": "Please add a high task called Benchmark task 0003 for the Delta project due on 2026-08-28.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Please add a high task called Benchmark task 0003 for the Delta project due on 2026-08-28.",
+          "created_at": "2026-08-22T18:24:47.460Z",
+          "updated_at": "2026-08-22T18:24:47.460Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "87836369-23f6-4910-a7f5-f0f9698f5c3d",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Please add a high task called Benchmark ",
+          "content": "Please add a high task called Benchmark task 0003 for the Delta project due on 2026-08-28.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Please add a high task called Benchmark task 0003 for the Delta project due on 2026-08-28.",
+          "created_at": "2026-08-22T18:24:47.460Z",
+          "updated_at": "2026-08-22T18:24:47.460Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0004",
+    "input": "Create task Benchmark task 0004 for Comet due 2026-08-25, and log 30 minutes on Seed task Delta 3 today.",
+    "expected": {
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Benchmark task 0004",
+          "due_date": "2026-08-25T17:00:00.000Z",
+          "category": "Engineering",
+          "project": "Comet",
+          "priority": "low"
+        },
+        {
+          "type": "log_time",
+          "title": "Seed task Delta 3",
+          "date": "2026-08-25",
+          "minutes": 30,
+          "category": "Engineering",
+          "project": "Comet",
+          "task_ref": "Seed task Delta 3",
+          "task_ref_disposition": "ask"
+        }
+      ],
+      "bucket_date": "absolute",
+      "bucket_duration": "minutes"
+    },
+    "proposal": {
+      "pending_id": "ce47e822-d345-4228-a36c-bec7e2238e9d",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Create task Benchmark task 0004 for Come",
+          "due_date": null,
+          "priority": "medium",
+          "description": "Create task Benchmark task 0004 for Comet due 2026-08-25, and log 30 minutes on Seed task Delta 3 today."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:34:55.558Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "bb97cf53-2a40-4a40-8c8c-470b9e4ef4f4",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Create task Benchmark task 0004 for Come",
+          "content": "Create task Benchmark task 0004 for Comet due 2026-08-25, and log 30 minutes on Seed task Delta 3 today.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Create task Benchmark task 0004 for Comet due 2026-08-25, and log 30 minutes on Seed task Delta 3 today.",
+          "created_at": "2026-08-22T18:24:55.570Z",
+          "updated_at": "2026-08-22T18:24:55.570Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "bb97cf53-2a40-4a40-8c8c-470b9e4ef4f4",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Create task Benchmark task 0004 for Come",
+          "content": "Create task Benchmark task 0004 for Comet due 2026-08-25, and log 30 minutes on Seed task Delta 3 today.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Create task Benchmark task 0004 for Comet due 2026-08-25, and log 30 minutes on Seed task Delta 3 today.",
+          "created_at": "2026-08-22T18:24:55.570Z",
+          "updated_at": "2026-08-22T18:24:55.570Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0005",
+    "input": "Mark Seed task Apollo 4 complete.",
+    "expected": {
+      "intents": [
+        {
+          "type": "complete_task",
+          "task_ref": "Seed task Apollo 4",
+          "task_ref_disposition": "ask"
+        }
+      ],
+      "bucket_date": "absolute",
+      "bucket_duration": "none"
+    },
+    "proposal": {
+      "pending_id": "f887830e-a5bf-4901-a7ed-cc676969455f",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Mark Seed task Apollo 4 complete.",
+          "due_date": null,
+          "priority": "medium",
+          "description": "Mark Seed task Apollo 4 complete."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:35:03.210Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "1d41eb29-3ffd-43bd-8dba-2a6162b185b4",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Mark Seed task Apollo 4 complete.",
+          "content": "Mark Seed task Apollo 4 complete.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Mark Seed task Apollo 4 complete.",
+          "created_at": "2026-08-22T18:25:03.224Z",
+          "updated_at": "2026-08-22T18:25:03.224Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "1d41eb29-3ffd-43bd-8dba-2a6162b185b4",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Mark Seed task Apollo 4 complete.",
+          "content": "Mark Seed task Apollo 4 complete.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Mark Seed task Apollo 4 complete.",
+          "created_at": "2026-08-22T18:25:03.224Z",
+          "updated_at": "2026-08-22T18:25:03.224Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0006",
+    "input": "I need to think about Benchmark task 0006 next week.",
+    "expected": {
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Benchmark task 0006",
+          "due_date": null,
+          "category": "Research",
+          "project": "Apollo",
+          "priority": "high"
+        }
+      ],
+      "bucket_date": "vague",
+      "bucket_duration": "none"
+    },
+    "proposal": {
+      "pending_id": "1422dd5e-f101-467d-9f66-ff986e4ff635",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "I need to think about Benchmark task 000",
+          "due_date": null,
+          "priority": "medium",
+          "description": "I need to think about Benchmark task 0006 next week."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:35:11.045Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "bdea1b69-fd61-427d-84e7-848b7d6f9e5a",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "I need to think about Benchmark task 000",
+          "content": "I need to think about Benchmark task 0006 next week.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "I need to think about Benchmark task 0006 next week.",
+          "created_at": "2026-08-22T18:25:11.058Z",
+          "updated_at": "2026-08-22T18:25:11.058Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "bdea1b69-fd61-427d-84e7-848b7d6f9e5a",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "I need to think about Benchmark task 000",
+          "content": "I need to think about Benchmark task 0006 next week.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "I need to think about Benchmark task 0006 next week.",
+          "created_at": "2026-08-22T18:25:11.058Z",
+          "updated_at": "2026-08-22T18:25:11.058Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0007",
+    "input": "For Delta, create Benchmark task 0007 due 2026-08-26 and log 180 minutes for Seed task Comet 6.",
+    "expected": {
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Benchmark task 0007",
+          "due_date": "2026-08-26T17:00:00.000Z",
+          "category": "Office",
+          "project": "Delta",
+          "priority": "low"
+        },
+        {
+          "type": "log_time",
+          "title": "Seed task Comet 6",
+          "date": "2026-08-26",
+          "minutes": 180,
+          "category": "Office",
+          "project": "Delta",
+          "task_ref": "Seed task Comet 6",
+          "task_ref_disposition": "ask"
+        }
+      ],
+      "bucket_date": "absolute",
+      "bucket_duration": "minutes"
+    },
+    "proposal": {
+      "pending_id": "8347d434-6535-485d-a515-1ed429c7108b",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "For Delta, create Benchmark task 0007 du",
+          "due_date": null,
+          "priority": "medium",
+          "description": "For Delta, create Benchmark task 0007 due 2026-08-26 and log 180 minutes for Seed task Comet 6."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:35:25.142Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "7c8d5792-f127-4fbd-8c4b-4c36b000fb74",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "For Delta, create Benchmark task 0007 du",
+          "content": "For Delta, create Benchmark task 0007 due 2026-08-26 and log 180 minutes for Seed task Comet 6.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "For Delta, create Benchmark task 0007 due 2026-08-26 and log 180 minutes for Seed task Comet 6.",
+          "created_at": "2026-08-22T18:25:25.154Z",
+          "updated_at": "2026-08-22T18:25:25.154Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "7c8d5792-f127-4fbd-8c4b-4c36b000fb74",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "For Delta, create Benchmark task 0007 du",
+          "content": "For Delta, create Benchmark task 0007 due 2026-08-26 and log 180 minutes for Seed task Comet 6.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "For Delta, create Benchmark task 0007 due 2026-08-26 and log 180 minutes for Seed task Comet 6.",
+          "created_at": "2026-08-22T18:25:25.154Z",
+          "updated_at": "2026-08-22T18:25:25.154Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0008",
+    "input": "Log some time on Seed task Delta 7 for Engineering; I forgot the duration.",
+    "expected": {
+      "intents": [
+        {
+          "type": "log_time",
+          "title": "Seed task Delta 7",
+          "date": null,
+          "minutes": null,
+          "category": "Engineering",
+          "project": "Comet",
+          "task_ref": "Seed task Delta 7",
+          "task_ref_disposition": "ask"
+        }
+      ],
+      "bucket_date": "vague",
+      "bucket_duration": "none"
+    },
+    "proposal": {
+      "pending_id": "8c2f0623-c2fb-429f-874b-9298e7dd3130",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Log some time on Seed task Delta 7 for E",
+          "due_date": null,
+          "priority": "medium",
+          "description": "Log some time on Seed task Delta 7 for Engineering; I forgot the duration."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:35:33.453Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "bc457135-1055-4121-8f26-6a5e4760997b",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Log some time on Seed task Delta 7 for E",
+          "content": "Log some time on Seed task Delta 7 for Engineering; I forgot the duration.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Log some time on Seed task Delta 7 for Engineering; I forgot the duration.",
+          "created_at": "2026-08-22T18:25:33.461Z",
+          "updated_at": "2026-08-22T18:25:33.461Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "bc457135-1055-4121-8f26-6a5e4760997b",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Log some time on Seed task Delta 7 for E",
+          "content": "Log some time on Seed task Delta 7 for Engineering; I forgot the duration.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Log some time on Seed task Delta 7 for Engineering; I forgot the duration.",
+          "created_at": "2026-08-22T18:25:33.461Z",
+          "updated_at": "2026-08-22T18:25:33.461Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0009",
+    "input": "Create the Beacon Marketing task: Benchmark task 0009, due 2026-08-25, priority high.",
+    "expected": {
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Benchmark task 0009",
+          "due_date": "2026-08-25T17:00:00.000Z",
+          "category": "Marketing",
+          "project": "Beacon",
+          "priority": "high"
+        }
+      ],
+      "bucket_date": "absolute",
+      "bucket_duration": "none"
+    },
+    "proposal": {
+      "pending_id": "32dda619-2d1c-4112-8075-dc1a7e5b7fa3",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Create the Beacon Marketing task: Benchm",
+          "due_date": null,
+          "priority": "medium",
+          "description": "Create the Beacon Marketing task: Benchmark task 0009, due 2026-08-25, priority high."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:35:42.186Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "e8c5f88d-6ba4-4d86-95db-c2ed276815f1",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Create the Beacon Marketing task: Benchm",
+          "content": "Create the Beacon Marketing task: Benchmark task 0009, due 2026-08-25, priority high.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Create the Beacon Marketing task: Benchmark task 0009, due 2026-08-25, priority high.",
+          "created_at": "2026-08-22T18:25:42.193Z",
+          "updated_at": "2026-08-22T18:25:42.193Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "e8c5f88d-6ba4-4d86-95db-c2ed276815f1",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Create the Beacon Marketing task: Benchm",
+          "content": "Create the Beacon Marketing task: Benchmark task 0009, due 2026-08-25, priority high.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Create the Beacon Marketing task: Benchmark task 0009, due 2026-08-25, priority high.",
+          "created_at": "2026-08-22T18:25:42.193Z",
+          "updated_at": "2026-08-22T18:25:42.193Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0010",
+    "input": "Log 30 minutes on No such task 9 for Research in Apollo on 2026-08-27.",
+    "expected": {
+      "intents": [
+        {
+          "type": "log_time",
+          "title": "No such task 9",
+          "date": "2026-08-27",
+          "minutes": 30,
+          "category": "Research",
+          "project": "Apollo",
+          "task_ref": "No such task 9",
+          "task_ref_disposition": "no-match"
+        }
+      ],
+      "bucket_date": "absolute",
+      "bucket_duration": "minutes"
+    },
+    "proposal": {
+      "pending_id": "6ba28541-b842-4168-ab0a-41b31c44a314",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Log 30 minutes on No such task 9 for Res",
+          "due_date": null,
+          "priority": "medium",
+          "description": "Log 30 minutes on No such task 9 for Research in Apollo on 2026-08-27."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:35:49.968Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "313f77bb-74cd-4c83-a8dc-5da922151afd",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Log 30 minutes on No such task 9 for Res",
+          "content": "Log 30 minutes on No such task 9 for Research in Apollo on 2026-08-27.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Log 30 minutes on No such task 9 for Research in Apollo on 2026-08-27.",
+          "created_at": "2026-08-22T18:25:49.978Z",
+          "updated_at": "2026-08-22T18:25:49.978Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "313f77bb-74cd-4c83-a8dc-5da922151afd",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Log 30 minutes on No such task 9 for Res",
+          "content": "Log 30 minutes on No such task 9 for Research in Apollo on 2026-08-27.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Log 30 minutes on No such task 9 for Research in Apollo on 2026-08-27.",
+          "created_at": "2026-08-22T18:25:49.978Z",
+          "updated_at": "2026-08-22T18:25:49.978Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0011",
+    "input": "Please add a medium task called Benchmark task 0011 for the Delta project due on 2026-08-24.",
+    "expected": {
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Benchmark task 0011",
+          "due_date": "2026-08-24T17:00:00.000Z",
+          "category": "Office",
+          "project": "Delta",
+          "priority": "medium"
+        }
+      ],
+      "bucket_date": "absolute",
+      "bucket_duration": "none"
+    },
+    "proposal": {
+      "pending_id": "b4e09710-d78a-4091-8720-32cfa10e3ac2",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Please add a medium task called Benchmar",
+          "due_date": null,
+          "priority": "medium",
+          "description": "Please add a medium task called Benchmark task 0011 for the Delta project due on 2026-08-24."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:35:58.449Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "d1fc588b-7e28-4d4d-81b5-a724eb354d8d",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Please add a medium task called Benchmar",
+          "content": "Please add a medium task called Benchmark task 0011 for the Delta project due on 2026-08-24.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Please add a medium task called Benchmark task 0011 for the Delta project due on 2026-08-24.",
+          "created_at": "2026-08-22T18:25:58.459Z",
+          "updated_at": "2026-08-22T18:25:58.459Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "d1fc588b-7e28-4d4d-81b5-a724eb354d8d",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Please add a medium task called Benchmar",
+          "content": "Please add a medium task called Benchmark task 0011 for the Delta project due on 2026-08-24.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Please add a medium task called Benchmark task 0011 for the Delta project due on 2026-08-24.",
+          "created_at": "2026-08-22T18:25:58.459Z",
+          "updated_at": "2026-08-22T18:25:58.459Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0012",
+    "input": "Create task Benchmark task 0012 for Comet due 2026-08-26, and log 150 minutes on Seed task Delta 11 today.",
+    "expected": {
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Benchmark task 0012",
+          "due_date": "2026-08-26T17:00:00.000Z",
+          "category": "Engineering",
+          "project": "Comet",
+          "priority": "high"
+        },
+        {
+          "type": "log_time",
+          "title": "Seed task Delta 11",
+          "date": "2026-08-26",
+          "minutes": 150,
+          "category": "Engineering",
+          "project": "Comet",
+          "task_ref": "Seed task Delta 11",
+          "task_ref_disposition": "ask"
+        }
+      ],
+      "bucket_date": "absolute",
+      "bucket_duration": "minutes"
+    },
+    "proposal": {
+      "pending_id": "da3e8b2d-e19d-49f1-b6a2-461a7eea9d25",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Create task Benchmark task 0012 for Come",
+          "due_date": null,
+          "priority": "medium",
+          "description": "Create task Benchmark task 0012 for Comet due 2026-08-26, and log 150 minutes on Seed task Delta 11 today."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:36:06.218Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "746d2227-4b25-4ad1-acb4-97c106b1b56c",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Create task Benchmark task 0012 for Come",
+          "content": "Create task Benchmark task 0012 for Comet due 2026-08-26, and log 150 minutes on Seed task Delta 11 today.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Create task Benchmark task 0012 for Comet due 2026-08-26, and log 150 minutes on Seed task Delta 11 today.",
+          "created_at": "2026-08-22T18:26:06.226Z",
+          "updated_at": "2026-08-22T18:26:06.226Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "746d2227-4b25-4ad1-acb4-97c106b1b56c",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Create task Benchmark task 0012 for Come",
+          "content": "Create task Benchmark task 0012 for Comet due 2026-08-26, and log 150 minutes on Seed task Delta 11 today.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Create task Benchmark task 0012 for Comet due 2026-08-26, and log 150 minutes on Seed task Delta 11 today.",
+          "created_at": "2026-08-22T18:26:06.226Z",
+          "updated_at": "2026-08-22T18:26:06.226Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0013",
+    "input": "Mark Seed task Apollo 0 complete.",
+    "expected": {
+      "intents": [
+        {
+          "type": "complete_task",
+          "task_ref": "Seed task Apollo 0",
+          "task_ref_disposition": "ask"
+        }
+      ],
+      "bucket_date": "absolute",
+      "bucket_duration": "none"
+    },
+    "proposal": {
+      "pending_id": "89c803fc-f1a5-4061-85fd-85f482c818b0",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Mark Seed task Apollo 0 complete.",
+          "due_date": null,
+          "priority": "medium",
+          "description": "Mark Seed task Apollo 0 complete."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:36:09.868Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "273b8447-07e1-47b8-88ff-335d1de749d2",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Mark Seed task Apollo 0 complete.",
+          "content": "Mark Seed task Apollo 0 complete.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Mark Seed task Apollo 0 complete.",
+          "created_at": "2026-08-22T18:26:09.880Z",
+          "updated_at": "2026-08-22T18:26:09.880Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "273b8447-07e1-47b8-88ff-335d1de749d2",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Mark Seed task Apollo 0 complete.",
+          "content": "Mark Seed task Apollo 0 complete.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Mark Seed task Apollo 0 complete.",
+          "created_at": "2026-08-22T18:26:09.880Z",
+          "updated_at": "2026-08-22T18:26:09.880Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0014",
+    "input": "I need to think about Benchmark task 0014 next week.",
+    "expected": {
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Benchmark task 0014",
+          "due_date": null,
+          "category": "Research",
+          "project": "Apollo",
+          "priority": "medium"
+        }
+      ],
+      "bucket_date": "vague",
+      "bucket_duration": "none"
+    },
+    "proposal": {
+      "pending_id": "d79f0891-0616-4441-b71c-127ca68e7679",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "I need to think about Benchmark task 001",
+          "due_date": null,
+          "priority": "medium",
+          "description": "I need to think about Benchmark task 0014 next week."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:36:18.595Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "9d9921cb-7f71-4857-88bd-aa6625296ac0",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "I need to think about Benchmark task 001",
+          "content": "I need to think about Benchmark task 0014 next week.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "I need to think about Benchmark task 0014 next week.",
+          "created_at": "2026-08-22T18:26:18.607Z",
+          "updated_at": "2026-08-22T18:26:18.607Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "9d9921cb-7f71-4857-88bd-aa6625296ac0",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "I need to think about Benchmark task 001",
+          "content": "I need to think about Benchmark task 0014 next week.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "I need to think about Benchmark task 0014 next week.",
+          "created_at": "2026-08-22T18:26:18.607Z",
+          "updated_at": "2026-08-22T18:26:18.607Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0015",
+    "input": "For Delta, create Benchmark task 0015 due 2026-08-27 and log 45 minutes for Seed task Comet 2.",
+    "expected": {
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Benchmark task 0015",
+          "due_date": "2026-08-27T17:00:00.000Z",
+          "category": "Office",
+          "project": "Delta",
+          "priority": "high"
+        },
+        {
+          "type": "log_time",
+          "title": "Seed task Comet 2",
+          "date": "2026-08-27",
+          "minutes": 45,
+          "category": "Office",
+          "project": "Delta",
+          "task_ref": "Seed task Comet 2",
+          "task_ref_disposition": "ask"
+        }
+      ],
+      "bucket_date": "absolute",
+      "bucket_duration": "minutes"
+    },
+    "proposal": {
+      "pending_id": "0a098165-8236-49ef-959c-1f7968c6e482",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "For Delta, create Benchmark task 0015 du",
+          "due_date": null,
+          "priority": "medium",
+          "description": "For Delta, create Benchmark task 0015 due 2026-08-27 and log 45 minutes for Seed task Comet 2."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:36:34.147Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "34c13e90-fde7-4438-8b62-7904b8512c04",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "For Delta, create Benchmark task 0015 du",
+          "content": "For Delta, create Benchmark task 0015 due 2026-08-27 and log 45 minutes for Seed task Comet 2.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "For Delta, create Benchmark task 0015 due 2026-08-27 and log 45 minutes for Seed task Comet 2.",
+          "created_at": "2026-08-22T18:26:34.155Z",
+          "updated_at": "2026-08-22T18:26:34.155Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "34c13e90-fde7-4438-8b62-7904b8512c04",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "For Delta, create Benchmark task 0015 du",
+          "content": "For Delta, create Benchmark task 0015 due 2026-08-27 and log 45 minutes for Seed task Comet 2.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "For Delta, create Benchmark task 0015 due 2026-08-27 and log 45 minutes for Seed task Comet 2.",
+          "created_at": "2026-08-22T18:26:34.155Z",
+          "updated_at": "2026-08-22T18:26:34.155Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0016",
+    "input": "Log some time on Seed task Delta 3 for Engineering; I forgot the duration.",
+    "expected": {
+      "intents": [
+        {
+          "type": "log_time",
+          "title": "Seed task Delta 3",
+          "date": null,
+          "minutes": null,
+          "category": "Engineering",
+          "project": "Comet",
+          "task_ref": "Seed task Delta 3",
+          "task_ref_disposition": "ask"
+        }
+      ],
+      "bucket_date": "vague",
+      "bucket_duration": "none"
+    },
+    "proposal": {
+      "pending_id": "93dd3d8d-1fa1-47fd-b701-63315203a6f2",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Log some time on Seed task Delta 3 for E",
+          "due_date": null,
+          "priority": "medium",
+          "description": "Log some time on Seed task Delta 3 for Engineering; I forgot the duration."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:36:44.745Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "118a7b28-2ef1-42ae-80d1-3c50f20d4842",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Log some time on Seed task Delta 3 for E",
+          "content": "Log some time on Seed task Delta 3 for Engineering; I forgot the duration.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Log some time on Seed task Delta 3 for Engineering; I forgot the duration.",
+          "created_at": "2026-08-22T18:26:44.752Z",
+          "updated_at": "2026-08-22T18:26:44.752Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "118a7b28-2ef1-42ae-80d1-3c50f20d4842",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Log some time on Seed task Delta 3 for E",
+          "content": "Log some time on Seed task Delta 3 for Engineering; I forgot the duration.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Log some time on Seed task Delta 3 for Engineering; I forgot the duration.",
+          "created_at": "2026-08-22T18:26:44.752Z",
+          "updated_at": "2026-08-22T18:26:44.752Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0017",
+    "input": "Create the Beacon Marketing task: Benchmark task 0017, due 2026-08-26, priority medium.",
+    "expected": {
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Benchmark task 0017",
+          "due_date": "2026-08-26T17:00:00.000Z",
+          "category": "Marketing",
+          "project": "Beacon",
+          "priority": "medium"
+        }
+      ],
+      "bucket_date": "absolute",
+      "bucket_duration": "none"
+    },
+    "proposal": {
+      "pending_id": "8fa6b54b-b851-42b3-956d-573ab99a3267",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Create the Beacon Marketing task: Benchm",
+          "due_date": null,
+          "priority": "medium",
+          "description": "Create the Beacon Marketing task: Benchmark task 0017, due 2026-08-26, priority medium."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:36:53.775Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "a467b93c-f293-4e51-8bcb-9f33c49affdd",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Create the Beacon Marketing task: Benchm",
+          "content": "Create the Beacon Marketing task: Benchmark task 0017, due 2026-08-26, priority medium.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Create the Beacon Marketing task: Benchmark task 0017, due 2026-08-26, priority medium.",
+          "created_at": "2026-08-22T18:26:53.790Z",
+          "updated_at": "2026-08-22T18:26:53.790Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "a467b93c-f293-4e51-8bcb-9f33c49affdd",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Create the Beacon Marketing task: Benchm",
+          "content": "Create the Beacon Marketing task: Benchmark task 0017, due 2026-08-26, priority medium.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Create the Beacon Marketing task: Benchmark task 0017, due 2026-08-26, priority medium.",
+          "created_at": "2026-08-22T18:26:53.790Z",
+          "updated_at": "2026-08-22T18:26:53.790Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0018",
+    "input": "Log 150 minutes on Seed task Beacon 5 for Research in Apollo on 2026-08-28.",
+    "expected": {
+      "intents": [
+        {
+          "type": "log_time",
+          "title": "Seed task Beacon 5",
+          "date": "2026-08-28",
+          "minutes": 150,
+          "category": "Research",
+          "project": "Apollo",
+          "task_ref": "Seed task Beacon 5",
+          "task_ref_disposition": "ask"
+        }
+      ],
+      "bucket_date": "absolute",
+      "bucket_duration": "minutes"
+    },
+    "proposal": {
+      "pending_id": "d7b93920-965c-43dc-a036-bf35b8264525",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Log 150 minutes on Seed task Beacon 5 fo",
+          "due_date": null,
+          "priority": "medium",
+          "description": "Log 150 minutes on Seed task Beacon 5 for Research in Apollo on 2026-08-28."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:37:05.464Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "fd82a182-d00d-41f7-af10-d42cd0966253",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Log 150 minutes on Seed task Beacon 5 fo",
+          "content": "Log 150 minutes on Seed task Beacon 5 for Research in Apollo on 2026-08-28.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Log 150 minutes on Seed task Beacon 5 for Research in Apollo on 2026-08-28.",
+          "created_at": "2026-08-22T18:27:05.479Z",
+          "updated_at": "2026-08-22T18:27:05.479Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "fd82a182-d00d-41f7-af10-d42cd0966253",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Log 150 minutes on Seed task Beacon 5 fo",
+          "content": "Log 150 minutes on Seed task Beacon 5 for Research in Apollo on 2026-08-28.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Log 150 minutes on Seed task Beacon 5 for Research in Apollo on 2026-08-28.",
+          "created_at": "2026-08-22T18:27:05.479Z",
+          "updated_at": "2026-08-22T18:27:05.479Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0019",
+    "input": "Please add a low task called Benchmark task 0019 for the Delta project due on 2026-08-25.",
+    "expected": {
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Benchmark task 0019",
+          "due_date": "2026-08-25T17:00:00.000Z",
+          "category": "Office",
+          "project": "Delta",
+          "priority": "low"
+        }
+      ],
+      "bucket_date": "absolute",
+      "bucket_duration": "none"
+    },
+    "proposal": {
+      "pending_id": "73c23208-8f50-48db-9cdf-f07303ea61e8",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Please add a low task called Benchmark t",
+          "due_date": null,
+          "priority": "medium",
+          "description": "Please add a low task called Benchmark task 0019 for the Delta project due on 2026-08-25."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:37:17.542Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "459c7620-9f81-4eb0-ac2c-e70b7d16441a",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Please add a low task called Benchmark t",
+          "content": "Please add a low task called Benchmark task 0019 for the Delta project due on 2026-08-25.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Please add a low task called Benchmark task 0019 for the Delta project due on 2026-08-25.",
+          "created_at": "2026-08-22T18:27:17.551Z",
+          "updated_at": "2026-08-22T18:27:17.551Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "459c7620-9f81-4eb0-ac2c-e70b7d16441a",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Please add a low task called Benchmark t",
+          "content": "Please add a low task called Benchmark task 0019 for the Delta project due on 2026-08-25.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Please add a low task called Benchmark task 0019 for the Delta project due on 2026-08-25.",
+          "created_at": "2026-08-22T18:27:17.551Z",
+          "updated_at": "2026-08-22T18:27:17.551Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  },
+  {
+    "id": "text-0020",
+    "input": "Create task Benchmark task 0020 for Comet due 2026-08-27, and log 75 minutes on Seed task Delta 7 today.",
+    "expected": {
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Benchmark task 0020",
+          "due_date": "2026-08-27T17:00:00.000Z",
+          "category": "Engineering",
+          "project": "Comet",
+          "priority": "medium"
+        },
+        {
+          "type": "log_time",
+          "title": "Seed task Delta 7",
+          "date": "2026-08-27",
+          "minutes": 75,
+          "category": "Engineering",
+          "project": "Comet",
+          "task_ref": "Seed task Delta 7",
+          "task_ref_disposition": "ask"
+        }
+      ],
+      "bucket_date": "absolute",
+      "bucket_duration": "minutes"
+    },
+    "proposal": {
+      "pending_id": "348c8ce3-f51c-4936-b8f1-010e463606fe",
+      "intents": [
+        {
+          "type": "create_task",
+          "title": "Create task Benchmark task 0020 for Come",
+          "due_date": null,
+          "priority": "medium",
+          "description": "Create task Benchmark task 0020 for Comet due 2026-08-27, and log 75 minutes on Seed task Delta 7 today."
+        }
+      ],
+      "questions": [],
+      "expires_at": "2026-08-22T18:37:37.893Z"
+    },
+    "approved": {
+      "success": true,
+      "results": [
+        {
+          "id": "d1208795-846d-48cd-adfa-f8cd87883890",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Create task Benchmark task 0020 for Come",
+          "content": "Create task Benchmark task 0020 for Comet due 2026-08-27, and log 75 minutes on Seed task Delta 7 today.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Create task Benchmark task 0020 for Comet due 2026-08-27, and log 75 minutes on Seed task Delta 7 today.",
+          "created_at": "2026-08-22T18:27:37.908Z",
+          "updated_at": "2026-08-22T18:27:37.908Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ]
+    },
+    "actual": {
+      "tasks": [
+        {
+          "id": "d1208795-846d-48cd-adfa-f8cd87883890",
+          "user_id": "7a9d11ac-ebc4-43c3-bad5-1e14cc8d5404",
+          "title": "Create task Benchmark task 0020 for Come",
+          "content": "Create task Benchmark task 0020 for Comet due 2026-08-27, and log 75 minutes on Seed task Delta 7 today.",
+          "due_date": null,
+          "priority": "medium",
+          "status": "pending",
+          "source": "text",
+          "raw_transcript": "Create task Benchmark task 0020 for Comet due 2026-08-27, and log 75 minutes on Seed task Delta 7 today.",
+          "created_at": "2026-08-22T18:27:37.908Z",
+          "updated_at": "2026-08-22T18:27:37.908Z",
+          "category_id": "77343295-f66d-4b8d-9af3-3aca9b5857c8",
+          "project_id": null,
+          "tags": [],
+          "started_at": null,
+          "completed_at": null,
+          "jira_issue_key": null
+        }
+      ],
+      "entries": []
+    }
+  }
+]

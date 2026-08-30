@@ -1,0 +1,36 @@
+[
+  {
+    "month": "2026-08",
+    "categories": [
+      "Office",
+      "Engineering"
+    ],
+    "expected": {
+      "detail_rows": 0,
+      "total_minutes": 0
+    }
+  },
+  {
+    "month": "2026-08",
+    "categories": [
+      "Office",
+      "Engineering",
+      "Marketing"
+    ],
+    "expected": {
+      "detail_rows": 0,
+      "total_minutes": 0
+    }
+  },
+  {
+    "month": "2026-08",
+    "categories": [
+      "Office",
+      "Engineering"
+    ],
+    "expected": {
+      "detail_rows": 0,
+      "total_minutes": 0
+    }
+  }
+]

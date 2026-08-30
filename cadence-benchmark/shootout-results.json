@@ -1,0 +1,12 @@
+[
+  {
+    "model": "ornith:9b",
+    "parse_rate": 1.0,
+    "type_f1": 1.0,
+    "date_acc": 1.0,
+    "minutes_acc": 0.75,
+    "catproj_acc": 0.6,
+    "errors": 0,
+    "wall_secs": 376.3
+  }
+]

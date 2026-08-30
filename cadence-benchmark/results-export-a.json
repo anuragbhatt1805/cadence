@@ -1,0 +1,45 @@
+[
+  {
+    "month": "2026-08",
+    "categories": [
+      "Office",
+      "Engineering"
+    ],
+    "sheets": [
+      "Timesheet",
+      "Summary"
+    ],
+    "detail_rows": 225,
+    "summary_rows": 11,
+    "month_total": "351:15"
+  },
+  {
+    "month": "2026-08",
+    "categories": [
+      "Office",
+      "Engineering",
+      "Marketing"
+    ],
+    "sheets": [
+      "Timesheet",
+      "Summary"
+    ],
+    "detail_rows": 350,
+    "summary_rows": 13,
+    "month_total": "529:15"
+  },
+  {
+    "month": "2026-08",
+    "categories": [
+      "Office",
+      "Engineering"
+    ],
+    "sheets": [
+      "Timesheet",
+      "Summary"
+    ],
+    "detail_rows": 225,
+    "summary_rows": 11,
+    "month_total": "351:15"
+  }
+]
