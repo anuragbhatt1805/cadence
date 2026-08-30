@@ -13,6 +13,8 @@
 - **⏰ Smart Re-firing Due Date Reminders**: Automated background reminders at `-24h`, `-12h`, `-4h`, `-1h`, and hourly post-due alerts. Reminders dynamically reset if due dates are updated.
 - **📊 Real-Time Web Frontend & Telegram Bot**: Synchronized task state across a React web SPA (via SSE) and an interactive Telegram bot with inline keyboard pagination & task editing.
 
+> **Jira development disclaimer:** Jira integration is optional and under active development. It may fail until verified against a live Atlassian site, and it is isolated from core task management. Enable it only with the Compose `jira` profile.
+
 ---
 
 ## 🏗️ System Architecture
@@ -46,7 +48,11 @@ Cadence/
 ├── cadence-bot/            # Python Telegram Bot (python-telegram-bot + RabbitMQ listener)
 ├── cadence-frontend/       # React SPA (Vite + CSS Modules + SSE notifications feed)
 ├── cadence-infra/          # Docker Compose setup, network definitions, environment templates
-└── cadence-llm-client/     # FastAPI service for Whisper STT (cloud/local) & LLM extraction
+├── cadence-llm-client/     # FastAPI service for Whisper STT (cloud/local) & LLM extraction
+├── cadence-jira-sync/      # Optional stateless Jira Cloud adapter
+├── cadence-export/         # Stateless XLSX export worker
+├── cadence-landing/        # Public marketing and documentation site
+└── cadence-benchmark/      # Benchmark harness and fixtures
 ```
 
 ---

@@ -97,6 +97,18 @@ cd /Users/anurag/Workspace/Cadence/cadence-infra
 docker-compose up --build
 ```
 
+Jira is optional and under active development; it may fail against an unverified Atlassian setup and does not affect core task management. Start it separately only when configured:
+
+```bash
+docker compose --profile jira up --build cadence-jira-sync
+```
+
+For local infrastructure administration, add the development port overlay:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev-ports.yml up --build
+```
+
 You should see logs for all 5 services starting up:
 - `cadence-postgres` (PostgreSQL 16 DB + Schema init)
 - `cadence-rabbitmq` (AMQP message broker + Management UI)
