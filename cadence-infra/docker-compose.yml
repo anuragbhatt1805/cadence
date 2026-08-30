@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   postgres:
     image: postgres:16-alpine
@@ -9,8 +7,6 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-cadence_db}
       POSTGRES_USER: ${POSTGRES_USER:-cadence_user}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cadence_password}
-    ports:
-      - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
@@ -28,9 +24,6 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-cadence_mq}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-cadence_mq_password}
-    ports:
-      - "5672:5672"
-      - "15672:15672"
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
     networks:
@@ -45,8 +38,6 @@ services:
     image: redis:7-alpine
     container_name: cadence-redis
     restart: always
-    ports:
-      - "6379:6379"
     volumes:
       - redis_data:/data
     networks:
@@ -76,6 +67,8 @@ services:
       INTERNAL_API_SECRET: ${INTERNAL_API_SECRET:-internal_secret_key_123}
       MCP_BEARER_TOKEN: ${MCP_BEARER_TOKEN:-mcp_secret_token_123}
       JWT_SECRET: ${JWT_SECRET:-jwt_secret_key_123}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-}
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
     ports:
       - "3001:3001"
@@ -88,6 +81,11 @@ services:
         condition: service_healthy
     networks:
       - cadence-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3001/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   cadence-llm-client:
     build:
@@ -99,22 +97,73 @@ services:
       PORT: 8000
       STT_PROVIDER: ${STT_PROVIDER:-local}
       WHISPER_MODEL: ${WHISPER_MODEL:-base}
-      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
       LLM_MODEL: ${LLM_MODEL:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
       ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-3-5-sonnet-20240620}
-      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-ornith:9b}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://localhost:11434}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
       BACKEND_URL: http://cadence-backend:3001
       INTERNAL_API_SECRET: ${INTERNAL_API_SECRET:-internal_secret_key_123}
       MCP_BEARER_TOKEN: ${MCP_BEARER_TOKEN:-mcp_secret_token_123}
+      DEFAULT_LLM_PROVIDER: ${DEFAULT_LLM_PROVIDER:-ollama}
+      DEFAULT_LLM_MODEL: ${DEFAULT_LLM_MODEL:-ornith:9b}
+      EXPORT_SERVICE_URL: http://cadence-export:8002
     depends_on:
       cadence-backend:
         condition: service_started
     networks:
       - cadence-net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  cadence-jira-sync:
+    profiles: ["jira"]
+    build:
+      context: ../cadence-jira-sync
+      dockerfile: Dockerfile
+    container_name: cadence-jira-sync
+    restart: always
+    environment:
+      PORT: 8001
+      INTERNAL_API_SECRET: ${INTERNAL_API_SECRET:-internal_secret_key_123}
+      BACKEND_URL: http://cadence-backend:3001
+    depends_on:
+      cadence-backend:
+        condition: service_started
+    networks:
+      - cadence-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8001/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  cadence-export:
+    build:
+      context: ../cadence-export
+      dockerfile: Dockerfile
+    container_name: cadence-export
+    restart: always
+    environment:
+      PORT: 8002
+      INTERNAL_API_SECRET: ${INTERNAL_API_SECRET:-internal_secret_key_123}
+      BACKEND_URL: http://cadence-backend:3001
+    depends_on:
+      cadence-backend:
+        condition: service_started
+    networks:
+      - cadence-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8002/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   cadence-bot:
     build:
@@ -132,6 +181,11 @@ services:
         condition: service_started
     networks:
       - cadence-net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os; os.kill(1, 0)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   cadence-frontend:
     build:
@@ -145,6 +199,11 @@ services:
       - cadence-backend
     networks:
       - cadence-net
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   cadence-landing:
     build:
@@ -156,6 +215,11 @@ services:
       - "3002:3002"
     networks:
       - cadence-net
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3002/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 networks:
   cadence-net:
