@@ -3,11 +3,17 @@ import axios from 'axios';
 import LoginModal from './components/LoginModal';
 import TaskDashboard from './components/TaskDashboard';
 import NotificationFeed from './components/NotificationFeed';
+import TimesheetView from './components/TimesheetView';
+import ApprovalsPanel from './components/ApprovalsPanel';
+import AdminPanel from './components/AdminPanel';
+import SmartInput from './components/SmartInput';
 
 export default function App() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [taskRefreshKey, setTaskRefreshKey] = useState(0);
+  const [view, setView] = useState('tasks');
+  const [smartInputOpen, setSmartInputOpen] = useState(false);
 
   const checkAuth = async () => {
     try {
@@ -55,7 +61,18 @@ export default function App() {
         <LoginModal onLoginSuccess={(u) => setUser(u)} />
       ) : (
         <>
-          <TaskDashboard user={user} onLogout={handleLogout} refreshKey={taskRefreshKey} />
+          <nav className="app-nav">
+            <button className={view === 'tasks' ? 'active' : ''} onClick={() => setView('tasks')}>Tasks</button>
+            <button className={view === 'timesheet' ? 'active' : ''} onClick={() => setView('timesheet')}>Timesheet</button>
+            <button className={view === 'approvals' ? 'active' : ''} onClick={() => setView('approvals')}>Approvals</button>
+            <button className={view === 'admin' ? 'active' : ''} onClick={() => setView('admin')}>Admin</button>
+            <button className="nav-input" onClick={() => setSmartInputOpen(true)}>+ Smart input</button>
+          </nav>
+          {view === 'tasks' && <TaskDashboard user={user} onLogout={handleLogout} refreshKey={taskRefreshKey} />}
+          {view === 'timesheet' && <TimesheetView onBack={() => setView('tasks')} />}
+          {view === 'approvals' && <ApprovalsPanel onBack={() => setView('tasks')} onChanged={() => setTaskRefreshKey((key) => key + 1)} />}
+          {view === 'admin' && <AdminPanel onBack={() => setView('tasks')} />}
+          {smartInputOpen && <SmartInput onClose={() => setSmartInputOpen(false)} onSubmitted={() => setView('approvals')} />}
           <NotificationFeed user={user} onTaskEvent={() => setTaskRefreshKey((k) => k + 1)} />
         </>
       )}
