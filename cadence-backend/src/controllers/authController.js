@@ -2,6 +2,7 @@ const jwt = require('jsonwebtoken');
 const { query } = require('../db/pool');
 const redis = require('../services/redis');
 const { publishToBotOutbound } = require('../services/queue');
+const crypto = require('crypto');
 
 const jwtSecret = process.env.JWT_SECRET || 'jwt_secret_key_123';
 
@@ -28,10 +29,18 @@ async function requestOtp(req, res) {
       });
     }
 
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    const throttleKey = `otp_requests:${user.id}`;
+    const requestCount = await redis.incr(throttleKey);
+    if (requestCount === 1) await redis.expire(throttleKey, 600);
+    if (requestCount > 3) {
+      return res.status(429).json({ error: 'Too many OTP requests. Please try again later.' });
+    }
+
+    const otp = crypto.randomInt(100000, 1000000).toString();
 
     // Store OTP in Redis with 300s TTL
     await redis.set(`otp:${user.id}`, otp, 'EX', 300);
+    await redis.del(`otp_attempts:${user.id}`);
 
     // Send OTP to Telegram via bot-outbound queue
     publishToBotOutbound({
@@ -89,7 +98,7 @@ async function verifyOtp(req, res) {
 
     res.cookie('token', token, {
       httpOnly: true,
-      secure: false, // Set to true if HTTPS
+      secure: process.env.COOKIE_SECURE === 'true',
       sameSite: 'lax',
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
@@ -101,7 +110,6 @@ async function verifyOtp(req, res) {
         telegram_username: user.telegram_username,
         display_name: user.display_name,
       },
-      token,
     });
   } catch (err) {
     console.error('[Auth] Error in verifyOtp:', err);

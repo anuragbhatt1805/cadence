@@ -15,11 +15,17 @@ async function handleSse(req, res) {
   // Flush buffered events from Redis
   try {
     const buffered = await redis.lrange(`sse_buffer:${userId}`, 0, -1);
-    if (buffered && buffered.length > 0) {
-      // Send buffered events in chronological order (oldest first)
-      for (const item of buffered.reverse()) {
-        res.write(`data: ${item}\n\n`);
-      }
+    const events = (buffered || []).reverse();
+    const lastEventId = req.headers['last-event-id'];
+    const startIndex = lastEventId ? events.findIndex((item) => {
+      try { return JSON.parse(item).id === lastEventId; } catch { return false; }
+    }) : -1;
+    const replay = startIndex >= 0 ? events.slice(startIndex + 1) : events;
+    for (const item of replay) {
+      let eventId = '';
+      try { eventId = JSON.parse(item).id || ''; } catch { /* ignore malformed historical events */ }
+      if (eventId) res.write(`id: ${eventId}\n`);
+      res.write(`data: ${item}\n\n`);
     }
   } catch (err) {
     console.error('[SSE] Error flushing buffer:', err);
@@ -38,6 +44,10 @@ async function handleSse(req, res) {
 
   redisSub.on('message', (chan, message) => {
     if (chan === channel) {
+      try {
+        const eventId = JSON.parse(message).id;
+        if (eventId) res.write(`id: ${eventId}\n`);
+      } catch { /* preserve delivery for malformed legacy events */ }
       res.write(`data: ${message}\n\n`);
     }
   });

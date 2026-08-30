@@ -1,4 +1,4 @@
-const { query } = require('../db/pool');
+const { pool, query } = require('../db/pool');
 const { notifyUser } = require('../services/notifier');
 
 function normalizeDueDate(str) {
@@ -47,21 +47,21 @@ function normalizeDueDate(str) {
   return null;
 }
 
-async function createTask({ title, content, due_date, priority = 'medium', user_id, source = 'voice', raw_transcript, skipTelegram = false }) {
+async function createTask({ title, content, due_date, priority = 'medium', user_id, category_id = null, project_id = null, tags = [], source = 'voice', raw_transcript, skipTelegram = false }) {
   const normalizedDueDate = normalizeDueDate(due_date);
   const res = await query(
-    `INSERT INTO tasks (user_id, title, content, due_date, priority, source, raw_transcript)
-     VALUES ($1, $2, $3, $4, $5, $6, $7)
+    `INSERT INTO tasks (user_id, category_id, project_id, title, content, due_date, priority, tags, source, raw_transcript)
+     VALUES ($1, COALESCE($2, (SELECT id FROM categories WHERE user_id = $1 ORDER BY name LIMIT 1)), $3, $4, $5, $6, $7, $8, $9, $10)
      RETURNING *`,
-    [user_id, title, content || null, normalizedDueDate, priority, source, raw_transcript || null]
+    [user_id, category_id, project_id, title, content || null, normalizedDueDate, priority, tags, source, raw_transcript || null]
   );
   const task = res.rows[0];
   await notifyUser(user_id, 'task_created', { task }, task.id, { skipTelegram });
   return task;
 }
 
-async function updateTask({ task_id, fields, skipTelegram = false }) {
-  const allowed = ['title', 'content', 'due_date', 'priority', 'status'];
+async function updateTask({ task_id, fields, user_id, skipTelegram = false }) {
+  const allowed = ['title', 'content', 'due_date', 'priority', 'status', 'category_id', 'project_id', 'tags'];
   const keys = Object.keys(fields).filter((k) => allowed.includes(k));
   if (keys.length === 0) throw new Error('No valid fields provided to update');
 
@@ -73,8 +73,8 @@ async function updateTask({ task_id, fields, skipTelegram = false }) {
   const values = keys.map((k) => fields[k]);
 
   const res = await query(
-    `UPDATE tasks SET ${setClause}, updated_at = CURRENT_TIMESTAMP WHERE id = $1 RETURNING *`,
-    [task_id, ...values]
+    `UPDATE tasks SET ${setClause}, updated_at = CURRENT_TIMESTAMP WHERE id = $1 AND user_id = $${values.length + 2} RETURNING *`,
+    [task_id, ...values, user_id]
   );
   if (res.rows.length === 0) throw new Error(`Task ${task_id} not found`);
 
@@ -120,10 +120,10 @@ async function listTasks({ user_id, status, priority, limit = 5, page = 0 }) {
   };
 }
 
-async function completeTask({ task_id, skipTelegram = false }) {
+async function completeTask({ task_id, user_id, skipTelegram = false }) {
   const res = await query(
-    `UPDATE tasks SET status = 'done', updated_at = CURRENT_TIMESTAMP WHERE id = $1 RETURNING *`,
-    [task_id]
+    `UPDATE tasks SET status = 'done', completed_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP WHERE id = $1 AND user_id = $2 RETURNING *`,
+    [task_id, user_id]
   );
   if (res.rows.length === 0) throw new Error(`Task ${task_id} not found`);
 
@@ -132,8 +132,8 @@ async function completeTask({ task_id, skipTelegram = false }) {
   return task;
 }
 
-async function deleteTask({ task_id, skipTelegram = false }) {
-  const res = await query('DELETE FROM tasks WHERE id = $1 RETURNING *', [task_id]);
+async function deleteTask({ task_id, user_id, skipTelegram = false }) {
+  const res = await query('DELETE FROM tasks WHERE id = $1 AND user_id = $2 RETURNING *', [task_id, user_id]);
   if (res.rows.length === 0) throw new Error(`Task ${task_id} not found`);
 
   const task = res.rows[0];
@@ -141,11 +141,85 @@ async function deleteTask({ task_id, skipTelegram = false }) {
   return { status: 'deleted', task_id };
 }
 
+async function setStatus({ task_id, status, user_id, skipTelegram = false }) {
+  const allowed = ['pending', 'in_progress', 'blocked', 'on_hold', 'in_review', 'done', 'cancelled'];
+  if (!allowed.includes(status)) throw new Error(`Invalid status: ${status}`);
+  const timestampClause = status === 'in_progress'
+    ? 'started_at = COALESCE(started_at, CURRENT_TIMESTAMP), '
+    : status === 'done'
+      ? 'completed_at = COALESCE(completed_at, CURRENT_TIMESTAMP), '
+      : '';
+  const result = await query(
+    `UPDATE tasks SET status = $1, ${timestampClause}updated_at = CURRENT_TIMESTAMP
+     WHERE id = $2 AND user_id = $3 RETURNING *`,
+    [status, task_id, user_id]
+  );
+  if (!result.rows.length) throw new Error(`Task ${task_id} not found`);
+  const task = result.rows[0];
+  await query('INSERT INTO task_events (task_id, user_id, event_type, payload) VALUES ($1, $2, $3, $4)', [task.id, user_id, 'status_changed', JSON.stringify({ status })]);
+  await notifyUser(user_id, 'status_changed', { task, status }, task.id, { skipTelegram });
+  return task;
+}
+
+async function createTimesheetEntry({ user_id, task_id = null, category_id, project_id = null, title, description = null, entry_date, minutes, source = 'voice', skipTelegram = false }) {
+  const numericMinutes = Number(minutes);
+  if (!category_id || !title || !entry_date || !Number.isFinite(numericMinutes) || numericMinutes <= 0) {
+    throw new Error('category_id, title, entry_date, and positive minutes are required');
+  }
+  const rounded = Math.max(15, Math.round(numericMinutes / 15) * 15);
+  const result = await query(
+    `INSERT INTO timesheet_entries (user_id, task_id, category_id, project_id, title, description, entry_date, minutes, source)
+     SELECT $1, t.id, c.id, p.id, $5, $6, $7, $8, $9
+     FROM categories c
+     LEFT JOIN projects p ON p.id = $4 AND p.user_id = $1
+     LEFT JOIN tasks t ON t.id = $2 AND t.user_id = $1
+     WHERE c.id = $3 AND c.user_id = $1 RETURNING *`,
+    [user_id, task_id, category_id, project_id, title, description, entry_date, rounded, source]
+  );
+  if (!result.rows.length) throw new Error('Category or related record not found');
+  await notifyUser(user_id, 'timesheet_logged', { entry: result.rows[0] }, task_id, { skipTelegram });
+  return result.rows[0];
+}
+
+async function addComment({ task_id, user_id, body, minutes_spent }) {
+  if (!body || !String(body).trim()) throw new Error('Comment body is required');
+  const taskResult = await query('SELECT * FROM tasks WHERE id = $1 AND user_id = $2', [task_id, user_id]);
+  if (!taskResult.rows.length) throw new Error(`Task ${task_id} not found`);
+  const task = taskResult.rows[0];
+  const minutes = minutes_spent === undefined || minutes_spent === null ? null : Math.max(15, Math.round(Number(minutes_spent) / 15) * 15);
+  if (minutes_spent !== undefined && (!Number.isFinite(Number(minutes_spent)) || Number(minutes_spent) <= 0)) throw new Error('minutes_spent must be positive');
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    let entryId = null;
+    if (minutes) {
+      const entry = await client.query(
+        `INSERT INTO timesheet_entries (user_id, task_id, category_id, project_id, title, description, entry_date, minutes, source)
+         VALUES ($1, $2, $3, $4, $5, $6, CURRENT_DATE, $7, 'comment') RETURNING id`,
+        [user_id, task.id, task.category_id, task.project_id, task.title, String(body).trim(), minutes]
+      );
+      entryId = entry.rows[0].id;
+    }
+    const result = await client.query(
+      `INSERT INTO task_comments (task_id, user_id, body, minutes_spent, timesheet_entry_id) VALUES ($1, $2, $3, $4, $5) RETURNING *`,
+      [task.id, user_id, String(body).trim(), minutes, entryId]
+    );
+    await client.query('INSERT INTO task_events (task_id, user_id, event_type, payload) VALUES ($1, $2, $3, $4)', [task.id, user_id, 'comment_added', JSON.stringify({ comment_id: result.rows[0].id })]);
+    await client.query('COMMIT');
+    await notifyUser(user_id, 'comment_added', { task, comment: result.rows[0] }, task.id, { skipTelegram: true });
+    return result.rows[0];
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally { client.release(); }
+}
+
 async function cascadePriority({ task_id, new_priority, user_id, reasoning }) {
   // Update target task
   const targetRes = await query('SELECT * FROM tasks WHERE id = $1', [task_id]);
   if (targetRes.rows.length === 0) throw new Error(`Task ${task_id} not found`);
   const triggerTask = targetRes.rows[0];
+  if (triggerTask.user_id !== user_id) throw new Error(`Task ${task_id} does not belong to user`);
   const oldPriority = triggerTask.priority;
 
   await query('UPDATE tasks SET priority = $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2', [new_priority, task_id]);
@@ -194,5 +268,8 @@ module.exports = {
   listTasks,
   completeTask,
   deleteTask,
+  setStatus,
+  createTimesheetEntry,
+  addComment,
   cascadePriority,
 };

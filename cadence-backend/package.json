@@ -5,7 +5,8 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "dev": "node --watch src/server.js",
+    "test:live": "node tests/live-smoke.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.1",

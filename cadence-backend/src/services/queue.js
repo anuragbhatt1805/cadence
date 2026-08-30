@@ -1,8 +1,9 @@
 const amqp = require('amqplib');
 const { query } = require('../db/pool');
 const { createTask, updateTask, listTasks, completeTask } = require('../mcp/tools');
-const { processTaskPayload } = require('./llmClient');
 const { setOutboundPublisher } = require('./notifier');
+const { extractIntentPayload } = require('./llmClient');
+const pendingIntents = require('./pendingIntents');
 
 let channel = null;
 
@@ -99,6 +100,8 @@ async function handleInboundMessage(payload) {
       user = userRes.rows[0];
     }
 
+    await seedDefaultCategories(user.id);
+
     publishToBotOutbound({
       type: 'register_response',
       chat_id: telegram_chat_id,
@@ -117,20 +120,47 @@ async function handleInboundMessage(payload) {
   const user = userRes.rows[0];
   const userId = user.id;
 
-  if (type === 'task_voice' || type === 'task_text') {
-    const result = await processTaskPayload({
+  if (type === 'intent_action') {
+    if (payload.action === 'confirm') {
+      const results = await pendingIntents.approveBundle(payload.pending_id, userId);
+      publishToBotOutbound({ type: 'intent_applied', chat_id, message_id, correlation_id, pending_id: payload.pending_id, results });
+    } else if (payload.action === 'discard') {
+      await query("UPDATE pending_intents SET status = 'discarded', resolved_at = CURRENT_TIMESTAMP WHERE id = $1 AND user_id = $2 AND status = 'pending'", [payload.pending_id, userId]);
+      publishToBotOutbound({ type: 'intent_discarded', chat_id, message_id, correlation_id, pending_id: payload.pending_id });
+    } else if (payload.action === 'answer') {
+      const bundle = await pendingIntents.updateBundle(payload.pending_id, userId, { question_index: payload.question_index, answer: payload.answer });
+      publishToBotOutbound({ type: 'confirmation_request', chat_id, message_id, correlation_id, pending_id: bundle.id, intents: bundle.intents, questions: bundle.questions, expires_at: bundle.expires_at });
+    } else if (payload.action === 'edit') {
+      const bundle = await pendingIntents.updateBundle(payload.pending_id, userId, { intent_index: payload.intent_index, updates: payload.updates });
+      publishToBotOutbound({ type: 'confirmation_request', chat_id, message_id, correlation_id, pending_id: bundle.id, intents: bundle.intents, questions: bundle.questions, expires_at: bundle.expires_at });
+    }
+    return;
+  }
+
+  if (type === 'process_input') {
+    const extracted = await extractIntentPayload({
       audio_b64: payload.audio_b64,
       text: payload.text,
       user_id: userId,
       correlation_id,
     });
-
+    const bundle = await pendingIntents.prepareBundle({
+      userId,
+      source: payload.audio_b64 ? 'telegram_voice' : 'telegram_text',
+      rawTranscript: extracted.transcript || payload.text,
+      extracted,
+      telegramChatId: chat_id,
+      telegramMessageId: message_id,
+    });
     publishToBotOutbound({
-      type: 'task_created_response',
+      type: 'confirmation_request',
       chat_id,
       message_id,
       correlation_id,
-      task: result.task || result,
+      pending_id: bundle.id,
+      intents: bundle.intents,
+      questions: bundle.questions,
+      expires_at: bundle.expires_at,
     });
     return;
   }
@@ -160,6 +190,7 @@ async function handleInboundMessage(payload) {
     const task = await updateTask({
       task_id: payload.task_id,
       fields: { [payload.field]: payload.value },
+      user_id: userId,
       skipTelegram: true,
     });
 
@@ -174,7 +205,7 @@ async function handleInboundMessage(payload) {
   }
 
   if (type === 'complete_task') {
-    const task = await completeTask({ task_id: payload.task_id, skipTelegram: true });
+    const task = await completeTask({ task_id: payload.task_id, user_id: userId, skipTelegram: true });
 
     publishToBotOutbound({
       type: 'task_completed_response',
@@ -226,6 +257,22 @@ async function handleInboundMessage(payload) {
 
   // Fallthrough for unknown message types
   throw new Error(`Unknown inbound message type: ${type}`);
+}
+
+async function seedDefaultCategories(userId) {
+  const defaults = [
+    ['Personal', false],
+    ['Family', false],
+    ['Office', true],
+    ['Freelance', true],
+  ];
+  for (const [name, includeInExport] of defaults) {
+    await query(
+      `INSERT INTO categories (user_id, name, include_in_export)
+       VALUES ($1, $2, $3) ON CONFLICT (user_id, name) DO NOTHING`,
+      [userId, name, includeInExport]
+    );
+  }
 }
 
 function publishToBotOutbound(payload) {

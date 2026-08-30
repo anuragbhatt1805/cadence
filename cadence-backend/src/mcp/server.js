@@ -57,6 +57,10 @@ router.get('/tools', (req, res) => {
 // Tool invocation endpoint
 router.post('/call', async (req, res) => {
   const { tool, arguments: args } = req.body;
+  if (!args || typeof args !== 'object') return res.status(400).json({ error: 'arguments object is required' });
+  if (['update_task', 'complete_task', 'delete_task'].includes(tool) && !args.user_id) {
+    return res.status(400).json({ error: `user_id is required for ${tool}` });
+  }
   try {
     let result;
     switch (tool) {
@@ -71,6 +75,9 @@ router.post('/call', async (req, res) => {
         break;
       case 'complete_task':
         result = await tools.completeTask(args);
+        break;
+      case 'set_status':
+        result = await tools.setStatus(args);
         break;
       case 'delete_task':
         result = await tools.deleteTask(args);
