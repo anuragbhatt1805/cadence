@@ -27,6 +27,9 @@ from telegram.request import HTTPXRequest
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
+# HTTP client URLs include the bot token; never emit them at INFO level.
+for noisy_logger in ("httpx", "httpcore", "telegram", "telegram.ext"):
+    logging.getLogger(noisy_logger).setLevel(logging.WARNING)
 
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 RABBITMQ_URL = os.getenv("RABBITMQ_URL", "amqp://guest:guest@localhost:5672")
@@ -37,6 +40,7 @@ CHOOSING_MODE, INPUT_TITLE, INPUT_CONTENT, INPUT_DUE_DATE, INPUT_PRIORITY, INPUT
 # Global dictionary to map correlation_id or chat_id -> pending edit message info
 pending_messages: Dict[str, Dict[str, Any]] = {}
 user_edit_state: Dict[int, Dict[str, Any]] = {}
+pending_intent_state: Dict[int, Dict[str, Any]] = {}
 
 # RabbitMQ Publisher helper
 def publish_inbound(payload: dict):
@@ -221,7 +225,7 @@ async def handle_voice_message(update: Update, context: ContextTypes.DEFAULT_TYP
         audio_b64 = base64.b64encode(file_bytes).decode("utf-8")
 
         publish_inbound({
-            "type": "task_voice",
+            "type": "process_input",
             "chat_id": chat_id,
             "message_id": placeholder.message_id,
             "audio_b64": audio_b64,
@@ -356,6 +360,31 @@ async def callback_query_handler(update: Update, context: ContextTypes.DEFAULT_T
         })
         return
 
+    if data.startswith("pending_confirm:") or data.startswith("pending_discard:"):
+        action, pending_id = data.split(":", 1)
+        publish_inbound({
+            "type": "intent_action",
+            "chat_id": chat_id,
+            "message_id": query.message.message_id,
+            "pending_id": pending_id,
+            "action": "confirm" if action == "pending_confirm" else "discard",
+            "correlation_id": str(uuid.uuid4()),
+        })
+        await query.edit_message_text("⏳ Applying your choice...")
+        return
+
+    if data.startswith("pending_answer:"):
+        _, pending_id, question_index = data.split(":")
+        pending_intent_state[chat_id] = {"pending_id": pending_id, "question_index": int(question_index), "message_id": query.message.message_id}
+        await query.edit_message_text("Reply with the answer, or send /cancel to leave this bundle unchanged.")
+        return
+
+    if data.startswith("pending_edit:"):
+        _, pending_id, intent_index = data.split(":")
+        pending_intent_state[chat_id] = {"pending_id": pending_id, "intent_index": int(intent_index), "message_id": query.message.message_id}
+        await query.edit_message_text("Reply with the replacement title, optionally followed by `| minutes`, or send /cancel.", parse_mode="Markdown")
+        return
+
     if data.startswith("edit_menu:"):
         task_id = data.split(":")[1]
         user_edit_state[chat_id] = {"task_id": task_id}
@@ -397,6 +426,23 @@ async def callback_query_handler(update: Update, context: ContextTypes.DEFAULT_T
 # Text editing reply handler
 async def handle_edit_reply_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
     chat_id = update.effective_chat.id
+    if chat_id in pending_intent_state:
+        pending_info = pending_intent_state.pop(chat_id)
+        text = update.message.text.strip()
+        if text.lower() == "/cancel":
+            await update.message.reply_text("Pending bundle unchanged.")
+            return
+        if "question_index" in pending_info:
+            publish_inbound({"type": "intent_action", "chat_id": chat_id, "message_id": pending_info.get("message_id"), "pending_id": pending_info["pending_id"], "action": "answer", "question_index": pending_info["question_index"], "answer": text, "correlation_id": str(uuid.uuid4())})
+        else:
+            parts = [part.strip() for part in text.split("|", 1)]
+            updates = {"title": parts[0], "task_ref": parts[0]}
+            if len(parts) == 2 and parts[1]:
+                try: updates["minutes"] = int(parts[1])
+                except ValueError: await update.message.reply_text("Minutes must be a whole number."); return
+            publish_inbound({"type": "intent_action", "chat_id": chat_id, "message_id": pending_info.get("message_id"), "pending_id": pending_info["pending_id"], "action": "edit", "intent_index": pending_info["intent_index"], "updates": updates, "correlation_id": str(uuid.uuid4())})
+        await update.message.reply_text("⏳ Updating pending bundle...")
+        return
     if chat_id in user_edit_state and "field" in user_edit_state[chat_id]:
         edit_info = user_edit_state[chat_id]
         new_val = update.message.text
@@ -412,6 +458,22 @@ async def handle_edit_reply_text(update: Update, context: ContextTypes.DEFAULT_T
         })
         del user_edit_state[chat_id]
         await update.message.reply_text("⏳ Updating task...")
+        return
+
+    correlation_id = str(uuid.uuid4())
+    placeholder = await update.message.reply_text("⏳ Understanding your message...")
+    pending_messages[correlation_id] = {"chat_id": chat_id, "message_id": placeholder.message_id}
+    publish_inbound({
+        "type": "process_input",
+        "chat_id": chat_id,
+        "message_id": placeholder.message_id,
+        "text": update.message.text,
+        "correlation_id": correlation_id,
+    })
+
+async def cancel_pending_reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    pending_intent_state.pop(update.effective_chat.id, None)
+    await update.message.reply_text("Pending bundle unchanged.")
 
 # Outbound Queue Listener Thread (Consumes bot-outbound from backend)
 def run_outbound_listener(app_instance: Application):
@@ -467,6 +529,37 @@ async def process_outbound_message(app: Application, data: dict):
                 await app.bot.send_message(chat_id=chat_id, text=text, parse_mode="HTML")
         else:
             await app.bot.send_message(chat_id=chat_id, text=text, parse_mode="HTML")
+        return
+
+    if msg_type == "confirmation_request":
+        lines = ["🧾 <b>Please confirm Cadence understood:</b>"]
+        for index, intent in enumerate(data.get("intents", []), 1):
+            intent_type = html.escape(str(intent.get("type", "action")).replace("_", " "))
+            title = html.escape(str(intent.get("title") or intent.get("task_ref") or intent.get("description") or "item"))
+            lines.append(f"{index}. <b>{intent_type}</b>: {title}")
+        for question in data.get("questions", []):
+            lines.append(f"❓ {html.escape(str(question))}")
+        keyboard = [[InlineKeyboardButton(f"✏️ Edit {index}", callback_data=f"pending_edit:{data.get('pending_id')}:{index}")] for index, _ in enumerate(data.get("intents", []))]
+        keyboard.extend([[InlineKeyboardButton(f"💬 Answer {index}", callback_data=f"pending_answer:{data.get('pending_id')}:{index}")] for index, _ in enumerate(data.get("questions", []))])
+        keyboard.append([
+            InlineKeyboardButton("✅ Confirm", callback_data=f"pending_confirm:{data.get('pending_id')}"),
+            InlineKeyboardButton("❌ Discard", callback_data=f"pending_discard:{data.get('pending_id')}"),
+        ])
+        if message_id:
+            await app.bot.edit_message_text(chat_id=chat_id, message_id=message_id, text="\n".join(lines), parse_mode="HTML", reply_markup=InlineKeyboardMarkup(keyboard))
+        else:
+            await app.bot.send_message(chat_id=chat_id, text="\n".join(lines), parse_mode="HTML", reply_markup=InlineKeyboardMarkup(keyboard))
+        return
+
+    if msg_type in ("intent_applied", "intent_discarded"):
+        text = "✅ Changes saved." if msg_type == "intent_applied" else "🗑️ Changes discarded."
+        if message_id:
+            try:
+                await app.bot.edit_message_text(chat_id=chat_id, message_id=message_id, text=text)
+                return
+            except Exception:
+                pass
+        await app.bot.send_message(chat_id=chat_id, text=text)
         return
 
     # Handle registration response
@@ -634,6 +727,7 @@ def main():
     app.add_handler(CommandHandler("about", about_command))
     app.add_handler(CommandHandler("info", info_command))
     app.add_handler(CommandHandler("help", help_command))
+    app.add_handler(CommandHandler("cancel", cancel_pending_reply))
     app.add_handler(conv_handler)
     app.add_handler(MessageHandler(filters.VOICE, handle_voice_message))
     app.add_handler(CallbackQueryHandler(callback_query_handler))
