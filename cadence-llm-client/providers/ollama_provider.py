@@ -2,20 +2,20 @@ import os
 import json
 import asyncio
 import httpx
-from providers import get_system_prompt
+from providers import EXTRACTION_SCHEMA, get_setting, get_system_prompt, validate_extraction
 
 _cached_ollama_url = None
 
-async def get_resolved_ollama_url() -> str:
+async def get_resolved_ollama_url(base_url=None) -> str:
     """Intelligently resolves Ollama URL.
     Tries configured OLLAMA_BASE_URL (e.g. http://localhost:11434), and if inside Docker,
     automatically falls back to http://host.docker.internal:11434 so users can write localhost in .env.
     """
     global _cached_ollama_url
-    if _cached_ollama_url:
+    if base_url is None and _cached_ollama_url:
         return _cached_ollama_url
 
-    configured_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
+    configured_url = (base_url or os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")).rstrip("/")
     candidates = [configured_url]
     
     if "localhost" in configured_url or "127.0.0.1" in configured_url:
@@ -28,16 +28,18 @@ async def get_resolved_ollama_url() -> str:
             async with httpx.AsyncClient(timeout=3.0) as client:
                 resp = await client.get(f"{candidate}/api/tags")
                 if resp.status_code == 200:
-                    _cached_ollama_url = candidate
+                    if base_url is None:
+                        _cached_ollama_url = candidate
                     return candidate
         except Exception:
             continue
 
-    _cached_ollama_url = configured_url
+    if base_url is None:
+        _cached_ollama_url = configured_url
     return configured_url
 
-def get_ollama_model() -> str:
-    return os.getenv("OLLAMA_MODEL") or os.getenv("LLM_MODEL") or "llama3"
+def get_ollama_model(settings=None) -> str:
+    return get_setting(settings, "model") or os.getenv("OLLAMA_MODEL") or os.getenv("LLM_MODEL") or os.getenv("DEFAULT_LLM_MODEL") or "ornith:9b"
 
 async def validate_ollama_model():
     """Validates that Ollama server is reachable and the requested model is installed locally. Fails startup if unavailable."""
@@ -93,17 +95,13 @@ def parse_json_safely(raw_text: str, fallback_prompt_text: str) -> dict:
     except Exception as e:
         print(f"[Ollama Warning] JSON parse error: {e}. Raw response was: '{raw_text}'")
 
-    return {
-        "title": fallback_prompt_text[:40],
-        "content": fallback_prompt_text,
-        "priority": "medium",
-        "due_date": None
-    }
+    raise ValueError("Ollama returned invalid JSON extraction output")
 
-async def extract_task(text: str) -> dict:
+async def extract_task(text: str, settings=None) -> dict:
     """Extracts task fields using configured local Ollama model with a 60-second timeout."""
-    model_name = get_ollama_model()
-    target_url = await get_resolved_ollama_url()
+    model_name = get_ollama_model(settings)
+    base_url = get_setting(settings, "base_url")
+    target_url = await get_resolved_ollama_url(base_url) if base_url else await get_resolved_ollama_url()
 
     async def _extract():
         async with httpx.AsyncClient(timeout=None) as client:
@@ -113,16 +111,19 @@ async def extract_task(text: str) -> dict:
                     "model": model_name,
                     "system": get_system_prompt(),
                     "prompt": text,
-                    "format": "json",
+                    "format": EXTRACTION_SCHEMA,
                     "stream": False,
+                    "options": {"temperature": 0.1, "num_predict": 768},
                 },
             )
             if resp.status_code != 200:
                 raise RuntimeError(f"Ollama returned HTTP {resp.status_code}: {resp.text}")
             
             data = resp.json()
-            response_text = data.get("response", "")
-            return parse_json_safely(response_text, text)
+            # Thinking-capable models may place the final JSON in `thinking`
+            # while leaving `response` empty when structured output is used.
+            response_text = data.get("response", "") or data.get("thinking", "")
+            return validate_extraction(parse_json_safely(response_text, text))
 
     try:
         return await asyncio.wait_for(_extract(), timeout=60.0)

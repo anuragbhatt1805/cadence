@@ -6,10 +6,9 @@ import subprocess
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel
-from typing import Optional
+from typing import Literal, Optional
 
-from providers import openai_provider, anthropic_provider, ollama_provider, whisper_local_provider
-from mcp_client import call_mcp_tool
+from providers import openai_provider, anthropic_provider, ollama_provider, whisper_local_provider, validate_extraction
 
 INTERNAL_SECRET = os.getenv("INTERNAL_API_SECRET", "internal_secret_key_123")
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "openai").lower()
@@ -42,28 +41,38 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Cadence LLM Client API", lifespan=lifespan)
 
-class ProcessRequest(BaseModel):
+class LLMSettings(BaseModel):
+    provider: Optional[Literal["ollama", "openai", "anthropic"]] = None
+    model: Optional[str] = None
+    base_url: Optional[str] = None
+    api_key: Optional[str] = None
+
+class ExtractRequest(BaseModel):
     audio_b64: Optional[str] = None
     text: Optional[str] = None
     user_id: str
     correlation_id: Optional[str] = None
+    context: Optional[dict] = None
+    llm_settings: Optional[LLMSettings] = None
+
+@app.post("/process")
+async def process_task(authorization: Optional[str] = Header(None)):
+    """The legacy write-capable endpoint has been retired."""
+    if not authorization or not authorization.startswith("Bearer ") or authorization.split(" ", 1)[1] != INTERNAL_SECRET:
+        raise HTTPException(status_code=401, detail="Unauthorized")
+    raise HTTPException(status_code=410, detail="/process has been retired; use /extract")
 
 @app.get("/health")
 async def health():
     return {"status": "ok", "llm_provider": LLM_PROVIDER, "stt_provider": STT_PROVIDER}
 
-@app.post("/process")
-async def process_task(req: ProcessRequest, authorization: Optional[str] = Header(None)):
-    # Validate internal bearer token
-    if not authorization or not authorization.startswith("Bearer "):
+@app.post("/extract")
+async def extract_intents(req: ExtractRequest, authorization: Optional[str] = Header(None)):
+    """Return an uncommitted, validated intent proposal for the backend."""
+    if not authorization or not authorization.startswith("Bearer ") or authorization.split(" ", 1)[1] != INTERNAL_SECRET:
         raise HTTPException(status_code=401, detail="Unauthorized")
-    token = authorization.split(" ")[1]
-    if token != INTERNAL_SECRET:
-        raise HTTPException(status_code=401, detail="Invalid internal token")
 
     transcript = req.text
-
-    # 1. Handle Voice STT if audio_b64 is provided
     if req.audio_b64:
         temp_in_path = None
         temp_wav_path = None
@@ -72,72 +81,29 @@ async def process_task(req: ProcessRequest, authorization: Optional[str] = Heade
             with tempfile.NamedTemporaryFile(suffix=".oga", delete=False) as temp_in:
                 temp_in.write(audio_bytes)
                 temp_in_path = temp_in.name
-
             temp_wav_path = temp_in_path.replace(".oga", ".wav")
-
-            # Convert .oga (Opus) to .wav via ffmpeg
-            cmd = ["ffmpeg", "-y", "-i", temp_in_path, "-ac", "1", "-ar", "16000", temp_wav_path]
-            subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-
-            # Perform STT based on STT_PROVIDER (local faster-whisper vs OpenAI cloud)
-            if STT_PROVIDER in ["local", "faster_whisper", "ollama"]:
-                transcript = await whisper_local_provider.transcribe_audio_local(temp_wav_path)
-            else:
-                transcript = await openai_provider.transcribe_audio(temp_wav_path)
-
-        except asyncio.TimeoutError:
-            raise HTTPException(status_code=504, detail="Whisper STT processing timed out after 60 seconds")
+            subprocess.run(["ffmpeg", "-y", "-i", temp_in_path, "-ac", "1", "-ar", "16000", temp_wav_path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+            transcript = await whisper_local_provider.transcribe_audio_local(temp_wav_path) if STT_PROVIDER in ["local", "faster_whisper", "ollama"] else await openai_provider.transcribe_audio(temp_wav_path)
         except Exception as e:
             raise HTTPException(status_code=500, detail=f"Audio processing error: {str(e)}")
         finally:
-            # Clean up temp files in all execution paths
-            if temp_in_path and os.path.exists(temp_in_path):
-                os.remove(temp_in_path)
-            if temp_wav_path and os.path.exists(temp_wav_path):
-                os.remove(temp_wav_path)
+            for path in (temp_in_path, temp_wav_path):
+                if path and os.path.exists(path): os.remove(path)
 
     if not transcript:
         raise HTTPException(status_code=400, detail="No audio transcript or text provided")
-
-    # 2. Extract structured task using selected LLM provider
+    settings = req.llm_settings.model_dump(exclude_none=True) if req.llm_settings else None
     try:
-        if LLM_PROVIDER == "anthropic":
-            extracted = await anthropic_provider.extract_task(transcript)
-        elif LLM_PROVIDER == "ollama":
-            extracted = await ollama_provider.extract_task(transcript)
+        provider = settings.get("provider", LLM_PROVIDER) if settings else LLM_PROVIDER
+        if provider == "anthropic":
+            extracted = await anthropic_provider.extract_task(transcript, settings) if settings else await anthropic_provider.extract_task(transcript)
+        elif provider == "ollama":
+            extracted = await ollama_provider.extract_task(transcript, settings) if settings else await ollama_provider.extract_task(transcript)
         else:
-            extracted = await openai_provider.extract_task(transcript)
-    except asyncio.TimeoutError:
-        raise HTTPException(status_code=504, detail="LLM extraction timed out after 60 seconds")
+            extracted = await openai_provider.extract_task(transcript, settings) if settings else await openai_provider.extract_task(transcript)
+        validated = validate_extraction(extracted)
+        intents = validated["intents"]
+        if not isinstance(intents, list): raise ValueError("intents must be an array")
+        return {"success": True, "transcript": transcript, "intents": intents, "questions": extracted.get("questions", [])}
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"LLM extraction error: {str(e)}")
-
-    # 3. Call backend MCP tools to inspect tasks & create task
-    try:
-        # Step A: list current tasks to evaluate context
-        existing_tasks = await call_mcp_tool("list_tasks", {"user_id": req.user_id, "limit": 10})
-
-        # Step B: create task via MCP
-        task = await call_mcp_tool("create_task", {
-            "title": extracted.get("title", "Untitled Task"),
-            "content": extracted.get("content"),
-            "due_date": extracted.get("due_date"),
-            "priority": extracted.get("priority", "medium"),
-            "user_id": req.user_id,
-            "source": "voice" if req.audio_b64 else "text",
-            "raw_transcript": transcript,
-        })
-
-        # Step C: If priority is high, evaluate priority cascade
-        if extracted.get("priority") == "high":
-            await call_mcp_tool("cascade_priority", {
-                "task_id": task["id"],
-                "new_priority": "high",
-                "user_id": req.user_id,
-                "reasoning": f"Urgent task created from voice/text: {transcript}",
-            })
-
-        return {"success": True, "task": task, "transcript": transcript}
-
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"MCP task execution error: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Intent extraction error: {str(e)}")

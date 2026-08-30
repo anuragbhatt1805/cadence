@@ -2,16 +2,20 @@ import os
 import json
 import asyncio
 from openai import AsyncOpenAI
-from providers import get_system_prompt
+from providers import get_setting, get_system_prompt
 
-def get_openai_client() -> AsyncOpenAI:
-    api_key = os.getenv("OPENAI_API_KEY", "")
+def get_openai_client(settings=None) -> AsyncOpenAI:
+    api_key = get_setting(settings, "api_key", os.getenv("OPENAI_API_KEY", ""))
     if not api_key:
         raise RuntimeError("OPENAI_API_KEY is not set in environment variables.")
-    return AsyncOpenAI(api_key=api_key)
+    base_url = get_setting(settings, "base_url", os.getenv("OPENAI_BASE_URL"))
+    kwargs = {"api_key": api_key}
+    if base_url:
+        kwargs["base_url"] = base_url
+    return AsyncOpenAI(**kwargs)
 
-def get_openai_model() -> str:
-    return os.getenv("OPENAI_MODEL") or os.getenv("LLM_MODEL") or "gpt-4o-mini"
+def get_openai_model(settings=None) -> str:
+    return get_setting(settings, "model") or os.getenv("OPENAI_MODEL") or os.getenv("LLM_MODEL") or "gpt-4o-mini"
 
 async def validate_openai_model():
     """Validates that OpenAI API key is set and the requested model is accessible at startup."""
@@ -44,11 +48,11 @@ async def transcribe_audio(audio_path: str) -> str:
     except asyncio.TimeoutError:
         raise RuntimeError("OpenAI Whisper STT call timed out after 60 seconds")
 
-async def extract_task(text: str) -> dict:
+async def extract_task(text: str, settings=None) -> dict:
     """Extracts task fields using configured OpenAI model with a 60-second timeout."""
-    model_name = get_openai_model()
+    model_name = get_openai_model(settings)
     async def _extract():
-        client = get_openai_client()
+        client = get_openai_client(settings)
         response = await client.chat.completions.create(
             model=model_name,
             response_format={"type": "json_object"},

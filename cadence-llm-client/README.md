@@ -14,7 +14,7 @@ The **cadence-llm-client** microservice is a FastAPI gateway responsible for Spe
                                                 │
 ┌───────────────────────┐         ┌─────────────┴─────────────┐         ┌───────────────────────────┐
 │    cadence-backend    │─HTTP───►│   FastAPI LLM Gateway     │─HTTP───►│      LLM Engine           │
-│  (Queue Processing)   │  /process│   (cadence-llm-client)    │         │ Ollama / OpenAI / Claude  │
+│  (Queue Processing)   │  /extract│  (cadence-llm-client)    │         │ Ollama / OpenAI / Claude  │
 └───────────────────────┘         └───────────────────────────┘         └───────────────────────────┘
 ```
 
@@ -30,7 +30,7 @@ The **cadence-llm-client** microservice is a FastAPI gateway responsible for Spe
   - `openai`: OpenAI Chat Completions (`gpt-4o-mini`, `gpt-4o`).
   - `anthropic`: Anthropic Claude (`claude-3-5-sonnet-20240620`, `claude-3-haiku-20240307`).
 - **🛡️ Fail-Fast Startup Validation**: Automatically validates API keys, model availability, and network reachability during container boot (`sys.exit(1)` on error).
-- **🛠️ MCP Tool Execution Loop**: Executes MCP tool cascades over HTTP back to `cadence-backend`.
+- **🔒 Extraction-only boundary**: `/extract` returns validated intent proposals and never writes to Cadence. The retired `/process` endpoint returns `410 Gone`.
 
 ---
 
@@ -47,6 +47,8 @@ The **cadence-llm-client** microservice is a FastAPI gateway responsible for Spe
 | `ANTHROPIC_MODEL` | `claude-3-5-sonnet-20240620` | Model for Anthropic provider |
 | `OLLAMA_MODEL` | `llama3` | Model for Ollama provider |
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama service endpoint |
+| `OPENAI_BASE_URL` | SDK default | Optional OpenAI-compatible endpoint |
+| `ANTHROPIC_BASE_URL` | SDK default | Optional Anthropic-compatible endpoint |
 | `OPENAI_API_KEY` | `""` | OpenAI API key |
 | `ANTHROPIC_API_KEY` | `""` | Anthropic API key |
 | `INTERNAL_API_SECRET` | `cadence_internal_secret` | Internal authentication secret |
