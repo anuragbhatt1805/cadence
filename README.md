@@ -90,7 +90,19 @@ Optional Jira service:
 docker compose --profile jira up --build cadence-jira-sync
 ```
 
-See [STEPS.md](STEPS.md), [architecture.md](architecture.md), and [design.md](design.md) for setup, boundaries, and product behavior.
+See [STEPS.md](STEPS.md), [architecture.md](architecture.md), [design.md](design.md), and [BENCHMARK.md](BENCHMARK.md) for setup, boundaries, product behavior, and accuracy evaluations.
+
+## Accuracy & Benchmarks
+
+Cadence includes an end-to-end automated benchmark suite evaluating text extraction, form processing, and Excel export across 2,000+ fixtures:
+
+- **Benchmark Composite Score**: **`67.28 / 100`**
+- **Intent Classification Precision**: **`100.00%`** (0 format or grammar failures)
+- **Structured Form Pipeline**: **`92.50%`**
+- **Excel Export Correctness**: **`100.00%`** PASS
+
+See the full evaluation, parameter details, latency profiles, and failure root-cause analysis in [BENCHMARK.md](BENCHMARK.md).
+
 
 ## Development Checks
 
@@ -103,3 +115,4 @@ cd cadence-jira-sync && npm test
 ## License
 
 MIT. See the individual service directories for service-specific details.
+
