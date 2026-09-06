@@ -4,6 +4,7 @@ Cadence is a voice-first task and time-tracking platform. Users send natural lan
 
 Jira is optional and under active development. It may fail against live Atlassian setups and is isolated from core task management.
 
+
 ## Complete Architecture
 
 ```mermaid
@@ -30,6 +31,14 @@ flowchart LR
   I -. deploys .-> J
   I -. deploys .-> E
 ```
+
+### AWS Cloud Architecture Design
+
+<video src="aws-elk-1788688645422.webm" controls="controls" width="100%" title="AWS Cloud Architecture Design">
+  Your browser does not support the video tag.
+</video>
+
+*(Video walkthrough: Multi-tier AWS VPC, Route 53, CloudFront + S3 frontend hosting, EKS backend microservices with in-cluster RabbitMQ, Amazon Bedrock AI extraction, Amazon ElastiCache Valkey, and RDS PostgreSQL Multi-AZ.)*
 
 ### Request Flow
 
