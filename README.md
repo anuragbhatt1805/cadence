@@ -34,11 +34,10 @@ flowchart LR
 
 ### AWS Cloud Architecture Design
 
-<video src="aws-elk-1788688645422.webm" controls="controls" width="100%" title="AWS Cloud Architecture Design">
-  Your browser does not support the video tag.
-</video>
+![AWS Cloud Architecture Design](aws-cloud-architecture.gif)
 
-*(Video walkthrough: Multi-tier AWS VPC, Route 53, CloudFront + S3 frontend hosting, EKS backend microservices with in-cluster RabbitMQ, Amazon Bedrock AI extraction, Amazon ElastiCache Valkey, and RDS PostgreSQL Multi-AZ.)*
+*(Architecture walkthrough: Multi-tier AWS VPC, Route 53, CloudFront + S3 frontend hosting, EKS backend microservices with in-cluster RabbitMQ, Amazon Bedrock AI extraction, Amazon ElastiCache Valkey, and RDS PostgreSQL Multi-AZ.)*
+
 
 ### Request Flow
 
